@@ -1,0 +1,308 @@
+--========================================================
+-- PART 10: HITBOX EXPANDER
+--========================================================
+
+HitboxRoot = Create("Frame", {
+    Name = "HitboxRoot",
+    Size = UDim2.new(1, 0, 0, 220),
+    Position = UDim2.new(0, 0, 0, 1890), 
+    BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    LayoutOrder = 4
+}, HomePage)
+
+HitboxHeader = Create("Frame", {
+    Name = "HitboxHeader",
+    Size = UDim2.new(1, -12, 0, 62),
+    Position = UDim2.new(0, 6, 0, 4),
+    BackgroundColor3 = C.Header,
+    BorderSizePixel = 0
+}, HitboxRoot)
+
+Round(HitboxHeader, 12)
+Outline(HitboxHeader, C.Cyan, 1, 0.2)
+
+Create("TextLabel", {
+    Size = UDim2.new(1, -20, 0, 30),
+    Position = UDim2.new(0, 12, 0, 5),
+    BackgroundTransparency = 1,
+    Text = "HITBOX EXPANDER",
+    TextColor3 = C.Cyan,
+    Font = Enum.Font.GothamBold,
+    TextSize = 20,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, HitboxHeader)
+
+Create("TextLabel", {
+    Size = UDim2.new(1, -20, 0, 18),
+    Position = UDim2.new(0, 12, 0, 35),
+    BackgroundTransparency = 1,
+    Text = "MAKE PLAYERS EASIER TO HIT",
+    TextColor3 = C.Gray,
+    Font = Enum.Font.Gotham,
+    TextSize = 10,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, HitboxHeader)
+
+-- HITBOX TOGGLE
+HitboxToggleCard = Create("Frame", {
+    Size = UDim2.new(1, -12, 0, 60),
+    Position = UDim2.new(0, 6, 0, 76),
+    BackgroundColor3 = C.Card,
+    BackgroundTransparency = 0.06,
+    BorderSizePixel = 0
+}, HitboxRoot)
+
+Round(HitboxToggleCard, 12)
+Outline(HitboxToggleCard, C.Blue, 1, 0.4)
+
+Create("TextLabel", {
+    Size = UDim2.new(1, -80, 1, 0),
+    Position = UDim2.fromOffset(12, 0),
+    BackgroundTransparency = 1,
+    Text = "ENABLE HITBOX",
+    TextColor3 = C.White,
+    Font = Enum.Font.GothamBold,
+    TextSize = 12,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, HitboxToggleCard)
+
+HitboxToggleBtn = Create("TextButton", {
+    Size = UDim2.fromOffset(42, 22),
+    Position = UDim2.new(1, -53, 0.5, -11),
+    BackgroundColor3 = C.Background,
+    Text = "",
+    BorderSizePixel = 0,
+    AutoButtonColor = false
+}, HitboxToggleCard)
+
+Round(HitboxToggleBtn, 12)
+Outline(HitboxToggleBtn, C.Cyan, 1, 0.45)
+
+HitboxToggleKnob = Create("Frame", {
+    Size = UDim2.fromOffset(16, 16),
+    Position = UDim2.fromOffset(3, 3),
+    BackgroundColor3 = C.White,
+    BorderSizePixel = 0
+}, HitboxToggleBtn)
+Round(HitboxToggleKnob, 20)
+
+-- HITBOX SIZE SLIDER
+HitboxSizeCard = Create("Frame", {
+    Size = UDim2.new(1, -12, 0, 88),
+    Position = UDim2.new(0, 6, 0, 146),
+    BackgroundColor3 = C.Card,
+    BackgroundTransparency = 0.06,
+    BorderSizePixel = 0
+}, HitboxRoot)
+
+Round(HitboxSizeCard, 12)
+Outline(HitboxSizeCard, C.Cyan, 1, 0.5)
+
+Create("TextLabel", {
+    Size = UDim2.new(1, -20, 0, 18),
+    Position = UDim2.fromOffset(12, 6),
+    BackgroundTransparency = 1,
+    Text = "HITBOX SIZE",
+    TextColor3 = C.Cyan,
+    Font = Enum.Font.GothamBold,
+    TextSize = 11,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, HitboxSizeCard)
+
+HitboxSizeBadge = Create("Frame", {
+    Size = UDim2.fromOffset(56, 20),
+    Position = UDim2.new(1, -68, 0, 5),
+    BackgroundColor3 = C.Blue2,
+    BorderSizePixel = 0
+}, HitboxSizeCard)
+
+Round(HitboxSizeBadge, 10)
+Outline(HitboxSizeBadge, C.Cyan, 1, 0.5)
+
+HitboxSizeValue = Create("TextLabel", {
+    Size = UDim2.new(1, 0, 1, 0),
+    BackgroundTransparency = 1,
+    Text = "10",
+    TextColor3 = C.White,
+    Font = Enum.Font.GothamBold,
+    TextSize = 10,
+    TextXAlignment = Enum.TextXAlignment.Center
+}, HitboxSizeBadge)
+
+HitboxSizeTrack = Create("Frame", {
+    Size = UDim2.new(1, -24, 0, 10),
+    Position = UDim2.new(0, 12, 0, 52),
+    BackgroundColor3 = C.Background,
+    BackgroundTransparency = 0.15,
+    BorderSizePixel = 0
+}, HitboxSizeCard)
+
+Round(HitboxSizeTrack, 5)
+Outline(HitboxSizeTrack, C.Cyan, 1, 0.55)
+
+HitboxSizeFill = Create("Frame", {
+    Size = UDim2.new(0, 0, 1, 0),
+    BackgroundColor3 = C.Cyan,
+    BackgroundTransparency = 0.15,
+    BorderSizePixel = 0
+}, HitboxSizeTrack)
+Round(HitboxSizeFill, 5)
+MakeGradient(HitboxSizeFill, C.Cyan, C.Violet, 0)
+
+HitboxSizeKnobGlow = Create("Frame", {
+    Size = UDim2.fromOffset(26, 26),
+    Position = UDim2.new(0, -13, 0.5, -13),
+    BackgroundColor3 = C.Cyan,
+    BackgroundTransparency = 0.75,
+    BorderSizePixel = 0,
+    ZIndex = 4
+}, HitboxSizeTrack)
+Round(HitboxSizeKnobGlow, 13)
+
+HitboxSizeKnob = Create("Frame", {
+    Size = UDim2.fromOffset(18, 18),
+    Position = UDim2.new(0, -9, 0.5, -9),
+    BackgroundColor3 = C.Blue,
+    BorderSizePixel = 0,
+    ZIndex = 5
+}, HitboxSizeTrack)
+Round(HitboxSizeKnob, 9)
+Outline(HitboxSizeKnob, C.Cyan, 1.5, 0)
+
+HITBOX_MIN = 5
+HITBOX_MAX = 3000
+HitboxSize = 10
+
+function UpdateHitboxSize(value)
+    HitboxSize = value
+    HitboxSizeValue.Text = tostring(value)
+    if HitboxActive then
+        RefreshHitboxes()
+    end
+end
+
+function HitboxSizeFromPos(xPosition)
+    local trackWidth = HitboxSizeTrack.AbsoluteSize.X
+    if trackWidth <= 0 then return end
+    local relative = math.clamp(xPosition / trackWidth, 0, 1)
+    local value = math.floor(HITBOX_MIN + (HITBOX_MAX - HITBOX_MIN) * relative + 0.5)
+    UpdateHitboxSize(value)
+    local knobPos = relative * trackWidth
+    HitboxSizeKnob.Position = UDim2.new(0, knobPos - 9, 0.5, -9)
+    HitboxSizeKnobGlow.Position = UDim2.new(0, knobPos - 13, 0.5, -13)
+    HitboxSizeFill.Size = UDim2.new(relative, 0, 1, 0)
+end
+
+HitboxDragging = false
+HitboxSizeTrack.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        HitboxDragging = true
+        HitboxSizeFromPos(input.Position.X - HitboxSizeTrack.AbsolutePosition.X)
+        Animate(HitboxSizeKnobGlow, { BackgroundTransparency = 0.6 }, 0.15)
+    end
+end)
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        HitboxDragging = false
+        Animate(HitboxSizeKnobGlow, { BackgroundTransparency = 0.75 }, 0.2)
+    end
+end)
+UIS.InputChanged:Connect(function(input)
+    if HitboxDragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        HitboxSizeFromPos(input.Position.X - HitboxSizeTrack.AbsolutePosition.X)
+    end
+end)
+task.defer(function()
+    task.wait(0.2)
+    local trackWidth = HitboxSizeTrack.AbsoluteSize.X
+    if trackWidth > 0 then
+        local relative = (10 - HITBOX_MIN) / (HITBOX_MAX - HITBOX_MIN)
+        local knobPos = relative * trackWidth
+        HitboxSizeKnob.Position = UDim2.new(0, knobPos - 9, 0.5, -9)
+        HitboxSizeKnobGlow.Position = UDim2.new(0, knobPos - 13, 0.5, -13)
+        HitboxSizeFill.Size = UDim2.new(relative, 0, 1, 0)
+    end
+end)
+
+-- HITBOX LOGIC
+HitboxActive = false
+
+function ApplyHitbox(player)
+    if player == Player or not player.Character then return end
+    local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+    if hrp then
+        hrp.Size = Vector3.new(HitboxSize, HitboxSize, HitboxSize)
+        hrp.Transparency = 0.5
+        hrp.CanCollide = false -- Prevents flying if hitbox is huge
+    end
+end
+
+function RemoveHitbox(player)
+    if player == Player or not player.Character then return end
+    local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+    if hrp then
+        hrp.Size = Vector3.new(2, 2, 1)
+        hrp.Transparency = 1
+        hrp.CanCollide = true
+    end
+end
+
+function RefreshHitboxes()
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= Player then
+            if HitboxActive then
+                ApplyHitbox(p)
+            else
+                RemoveHitbox(p)
+            end
+        end
+    end
+end
+
+HitboxToggleBtn.MouseButton1Click:Connect(function()
+    HitboxActive = not HitboxActive
+    Animate(HitboxToggleBtn, { BackgroundColor3 = HitboxActive and C.Blue or C.Background })
+    Animate(HitboxToggleKnob, { Position = HitboxActive and UDim2.new(1, -19, 0.5, -8) or UDim2.fromOffset(3, 3) })
+    RefreshHitboxes()
+end)
+
+-- Handle Target Respawns (The fix you asked for)
+Players.PlayerAdded:Connect(function(p)
+    if HitboxActive then
+        task.wait(1)
+        ApplyHitbox(p)
+    end
+    p.CharacterAdded:Connect(function()
+        if HitboxActive then
+            task.wait(0.5)
+            ApplyHitbox(p)
+        end
+    end)
+end)
+
+-- Handle Already Existing Players Respawns
+for _, p in ipairs(Players:GetPlayers()) do
+    if p ~= Player then
+        p.CharacterAdded:Connect(function()
+            if HitboxActive then
+                task.wait(0.5)
+                ApplyHitbox(p)
+            end
+        end)
+    end
+end
+
+Players.PlayerRemoving:Connect(function(p)
+    RemoveHitbox(p)
+end)
+
+-- Handle YOUR Respawn (If you die and reset, it re-applies to everyone)
+Player.CharacterAdded:Connect(function()
+    task.wait(1)
+    if HitboxActive then
+        RefreshHitboxes()
+    end
+end)
+
+print("PERFECT HITBOX EXPANDER READY")
